@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fun Multiplication Table</title>
+  <link rel="stylesheet" href="multipli.css">
+    
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎉 Fun Multiplication Table 🎉</h1>
+
+    <div class="inputs">
+      <input type="number" id="start" placeholder="Start Number">
+      <input type="number" id="end" placeholder="End Number">
+      <button onclick="createTable()">Show Tables</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+
+function createTable() {
+
+    let start = Number(document.getElementById("start").value);
+    let end = Number(document.getElementById("end").value);
+    let result = document.getElementById("result");
+
+    let output = ""; // store everything here
+    for (let index = start; index <= end; index++) {
+        output += `<div class="card"><h2>Table of ${index}</h2>`;
+
+        for (let sammy = 1; sammy <= 12; sammy++) {
+            output += `<p>${index} × ${sammy} = ${index * sammy}</p>`;
+        }
+
+        output += `</div>`;
+    }
+
+    result.innerHTML = output; 
+}
+
+</script>
+
+</body>
+</html>
